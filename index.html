@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boda Eduar & Dayana</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#6b7d5c;
+  --dorado:#b89b5e;
+  --blanco:#ffffff;
+}
+body{margin:0;font-family:Montserrat;background:#f5f5f3;color:#333}
+.hidden{display:none}
+
+#cover{position:fixed;inset:0;background:var(--verde);display:flex;align-items:center;justify-content:center;z-index:10}
+.envelope{width:280px;height:180px;background:#fff;border-radius:8px;position:relative;cursor:pointer}
+.envelope:before{content:"";position:absolute;top:-90px;left:0;border-left:140px solid transparent;border-right:140px solid transparent;border-bottom:90px solid #fff}
+.seal{width:60px;height:60px;background:var(--dorado);border-radius:50%;position:absolute;top:60px;left:110px}
+
+header{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:url('fondo-boda.jpg') center/cover no-repeat;color:#fff}
+h1{font-family:'Playfair Display';font-size:3rem}
+section{padding:50px 20px;max-width:1000px;margin:auto}
+.card{background:#fff;padding:25px;border-radius:15px;box-shadow:0 10px 20px rgba(0,0,0,.05)}
+.btn{background:var(--verde);color:#fff;padding:10px 15px;border-radius:20px;text-decoration:none;border:none;cursor:pointer}
+input,select{width:100%;padding:8px;margin-top:8px}
+.gallery img{width:100%;border-radius:10px;margin-top:10px}
+.countdown{font-size:1.4rem;font-weight:600;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div id="cover" onclick="openInvite()">
+  <div class="envelope"><div class="seal"></div></div>
+</div>
+
+<div id="content" class="hidden">
+
+<header>
+<div>
+<h1>Eduar & Dayana</h1>
+<p>“Todo lo puedo en Cristo que me fortalece” — Filipenses 4:13</p>
+<p>13 de diciembre de 2026</p>
+<div class="countdown" id="countdown"></div>
+</div>
+</header>
+
+<section class="card">
+<h2>👨‍👩‍👧 Padres</h2>
+<p>Padres del novio: ____________________</p>
+<p>Padres de la novia: ____________________</p>
+</section>
+
+<section class="card">
+<h2>📍 Lugar</h2>
+<p>Quinta Sol y Luna, Chalchuapa</p>
+<a class="btn" href="https://maps.app.goo.gl/cPcdnsnV3a5ADszg9" target="_blank">Google Maps</a>
+<a class="btn" href="https://waze.com/ul?q=Quinta%20Sol%20y%20Luna%20Chalchuapa" target="_blank">Waze</a>
+</section>
+
+<section class="card">
+<h2>🎶 Música</h2>
+<iframe width="100%" height="200" src="https://www.youtube.com/embed/1GB1YPU2M7U?autoplay=1&loop=1&playlist=1GB1YPU2M7U" allow="autoplay"></iframe>
+</section>
+
+<section class="card">
+<h2>✅ Confirmar asistencia</h2>
+<label>Cantidad de personas</label>
+<select id="qty" onchange="generateInputs()"></select>
+<div id="names"></div>
+<button class="btn" onclick="sendToGoogle()">Confirmar</button>
+<p style="font-size:12px">*Datos guardados en Google Sheets</p>
+</section>
+
+<section class="card">
+<h2>👗 Vestimenta</h2>
+<p>Colores pastel (verde olivo base)</p>
+<p>✔ Verde olivo, beige, rosa pastel, verde claro, nude</p>
+<p>❌ No blanco, ❌ No negro</p>
+</section>
+
+<section class="card gallery">
+<h2>📸 Galería</h2>
+<img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486" />
+<img src="https://images.unsplash.com/photo-1519741497674-611481863552" />
+<img src="https://images.unsplash.com/photo-1504196606672-aef5c9cefc92" />
+</section>
+
+</div>
+
+<script>
+function openInvite(){
+  document.getElementById('cover').style.display='none';
+  document.getElementById('content').classList.remove('hidden');
+}
+
+// countdown elegante
+const eventDate = new Date('2026-12-13T15:00:00');
+setInterval(()=>{
+  const now=new Date();
+  const diff=eventDate-now;
+  if(diff<=0)return document.getElementById('countdown').innerText='¡Hoy es el gran día!';
+  const d=Math.floor(diff/86400000);
+  const h=Math.floor(diff%86400000/3600000);
+  const m=Math.floor(diff%3600000/60000);
+  document.getElementById('countdown').innerText=`Faltan ${d} días ${h}h ${m}m`;
+},1000);
+
+// invitados
+const params=new URLSearchParams(window.location.search);
+const max=parseInt(params.get('max')||'2');
+const qty=document.getElementById('qty');
+for(let i=1;i<=max;i++){let o=document.createElement('option');o.text=i;qty.add(o);}
+
+function generateInputs(){
+  const count=document.getElementById('qty').value;
+  const container=document.getElementById('names');
+  container.innerHTML='';
+  for(let i=1;i<=count;i++){
+    const input=document.createElement('input');
+    input.placeholder='Nombre invitado '+i;
+    container.appendChild(input);
+  }
+}
+
+// Google Sheets (requiere Google Form)
+function sendToGoogle(){
+  alert('Conecta aquí tu Google Form para guardar los datos');
+}
+</script>
+
+</body>
+</html>
